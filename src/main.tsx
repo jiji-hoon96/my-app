@@ -7,6 +7,7 @@ import { routeTree } from "./routeTree.gen.js";
 
 import "./styles.css";
 import { OverlayProvider } from "overlay-kit";
+import { initializeRouterService } from "./services/routerService";
 
 // Create a new router instance
 const router = createRouter({
@@ -17,6 +18,9 @@ const router = createRouter({
   defaultStructuralSharing: true,
   defaultPreloadStaleTime: 0,
 });
+
+// RouterService 초기화
+initializeRouterService(router);
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
